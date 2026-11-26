@@ -1,0 +1,321 @@
+{
+  "inventory": {
+    "line": {
+      "main": [
+        "v1",
+        "v2"
+      ],
+      "east": [
+        "v1",
+        "v3"
+      ],
+      "west": [
+        "v2",
+        "v3"
+      ],
+      "lab": [
+        "v4"
+      ]
+    },
+    "limits": {
+      "isolate_min": 5,
+      "min_delta_kpa": 16,
+      "ambient_delta_c": 3
+    },
+    "sensors": {
+      "p1": {
+        "side": "east",
+        "max_kpa": 900
+      },
+      "p2": {
+        "side": "west",
+        "max_kpa": 1000
+      },
+      "f1": {
+        "side": "main",
+        "max_lpm": 240
+      },
+      "p3": {
+        "side": "lab",
+        "max_kpa": 890
+      }
+    }
+  },
+  "events": [
+    [
+      0,
+      "tech",
+      "calibration",
+      {
+        "sensor": "p1",
+        "id": "cal-old",
+        "since": 0,
+        "offset_kpa": -4,
+        "until": 14
+      }
+    ],
+    [
+      0,
+      "tech",
+      "calibration",
+      {
+        "sensor": "p2",
+        "id": "c2",
+        "since": 0,
+        "offset_kpa": 2
+      }
+    ],
+    [
+      0,
+      "tech",
+      "calibration",
+      {
+        "sensor": "p3",
+        "id": "c3",
+        "since": 0,
+        "offset_kpa": 1
+      }
+    ],
+    [
+      1,
+      "desk",
+      "insulate",
+      {
+        "job": "e",
+        "branch": "east",
+        "window": [
+          6,
+          24
+        ]
+      }
+    ],
+    [
+      2,
+      "desk",
+      "insulate",
+      {
+        "job": "w",
+        "branch": "west",
+        "window": [
+          9,
+          25
+        ]
+      }
+    ],
+    [
+      3,
+      "desk",
+      "insulate",
+      {
+        "job": "l",
+        "branch": "lab",
+        "window": [
+          10,
+          21
+        ]
+      }
+    ],
+    [
+      5,
+      "ctrl",
+      "valve",
+      {
+        "valve": "v1",
+        "on": false,
+        "measured": [
+          4,
+          5
+        ]
+      }
+    ],
+    [
+      6,
+      "ctrl",
+      "valve",
+      {
+        "valve": "v3",
+        "on": false,
+        "measured": [
+          6,
+          7
+        ]
+      }
+    ],
+    [
+      8,
+      "p1",
+      "sample",
+      {
+        "job": "e",
+        "cal": "cal-old",
+        "observed": [
+          7,
+          8
+        ],
+        "pressure_kpa": 680,
+        "temp_c": 26
+      }
+    ],
+    [
+      10,
+      "ctrl",
+      "valve",
+      {
+        "valve": "v4",
+        "on": false,
+        "measured": [
+          9,
+          9
+        ]
+      }
+    ],
+    [
+      12,
+      "p3",
+      "sample",
+      {
+        "job": "l",
+        "cal": "c3",
+        "observed": [
+          10,
+          11
+        ],
+        "pressure_kpa": 680,
+        "temp_c": 25
+      }
+    ],
+    [
+      13,
+      "p1",
+      "sample",
+      {
+        "job": "e",
+        "cal": "cal-old",
+        "observed": [
+          12,
+          13
+        ],
+        "pressure_kpa": 659,
+        "temp_c": 27
+      }
+    ],
+    [
+      14,
+      "desk",
+      "dispatch",
+      {
+        "job": "e",
+        "crew": "day1"
+      }
+    ],
+    [
+      15,
+      "desk",
+      "restore",
+      {
+        "job": "e",
+        "why": "供气优先"
+      }
+    ],
+    [
+      16,
+      "f1",
+      "sample",
+      {
+        "observed": [
+          9,
+          12
+        ],
+        "flow_lpm": 61,
+        "temp_c": 26
+      }
+    ],
+    [
+      17,
+      "ctrl",
+      "valve",
+      {
+        "valve": "v3",
+        "on": true,
+        "measured": [
+          10,
+          10
+        ],
+        "why": "现场旁通"
+      }
+    ],
+    [
+      17,
+      "ctrl",
+      "disconnect",
+      {}
+    ],
+    [
+      18,
+      "p1",
+      "sample",
+      {
+        "job": "e",
+        "cal": "c1-new",
+        "observed": [
+          16,
+          17
+        ],
+        "pressure_kpa": 641,
+        "temp_c": 27
+      }
+    ],
+    [
+      18,
+      "p3",
+      "sample",
+      {
+        "job": "l",
+        "cal": "c3",
+        "observed": [
+          16,
+          17
+        ],
+        "pressure_kpa": 676,
+        "temp_c": 25
+      }
+    ],
+    [
+      19,
+      "tech",
+      "calibration",
+      {
+        "sensor": "p1",
+        "id": "c1-new",
+        "since": 14,
+        "offset_kpa": 14
+      }
+    ],
+    [
+      20,
+      "ctrl",
+      "valve",
+      {
+        "valve": "v1",
+        "on": true,
+        "measured": [
+          18,
+          19
+        ]
+      }
+    ],
+    [
+      22,
+      "desk",
+      "inspect",
+      {
+        "jobs": [
+          "e",
+          "w",
+          "l"
+        ],
+        "crew": "day1"
+      }
+    ]
+  ]
+}
